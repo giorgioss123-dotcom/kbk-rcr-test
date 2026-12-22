@@ -1061,6 +1061,7 @@
 
   function executeOperation(payload, credentials) {
     var operation = {type: pendingOperation.type, payload: payload};
+    var shouldRescan = false;
     submitButton.disabled = true;
     closeButton.disabled = true;
     cancelButton.disabled = true;
@@ -1102,6 +1103,14 @@
           : data.message, 'error');
         return;
       }
+      if (data && data.error === 'invalid_qr') {
+        shouldRescan = !!credentials.qrHash;
+        showDialogMessage(isEnglish
+          ? 'This QR code is invalid or no longer active. Scan a valid passport code and try again.'
+          : 'Nie udało się uwierzytelnić kodu QR z paszportu. Zeskanuj aktualny kod i spróbuj ponownie.',
+          'error');
+        return;
+      }
       showDialogMessage(
         data && data.message ? data.message : 'Nie udało się zapisać. Spróbuj ponownie.',
         'error'
@@ -1121,6 +1130,7 @@
         field.disabled = false;
       });
       updateSubmitLabel();
+      if (shouldRescan) auth.rescan();
     });
   }
 

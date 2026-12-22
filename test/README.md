@@ -41,9 +41,10 @@ Nie otwieraj stron przez `file://`, ponieważ przeglądarka może zablokować ż
 
 ## 3. Wersja angielska
 
-Otwórz publiczną stronę z parametrem `?lang=en`, np. `http://localhost:8000/frontend/index.html?lang=en`. Przełącznik w nawigacji zmienia język i zachowuje go podczas przechodzenia między widokami. Domyślnie używany jest język polski (`?lang=pl`).
+Otwórz publiczną stronę z parametrem `?lang=en`, np. `http://localhost:8000/frontend/index.html?lang=en`. Przełącznik w nawigacji zmienia język i zachowuje go podczas przechodzenia między widokami. Kiosk Raspberry ma własny przycisk `EN`/`PL`; zmiana języka zachowuje wybrany koszyk, walutę i kategorię. Domyślnie używany jest język polski (`?lang=pl`).
 
 Tekst Konstytucji oraz jej preambuła pozostają po polsku również w wersji angielskiej.
+W kiosku tłumaczone są elementy interfejsu; nazwy kategorii i produktów z arkusza `CENNIK` pozostają bez zmian.
 
 ## 4. Sprawdź konfigurację
 
@@ -56,6 +57,9 @@ Tekst Konstytucji oraz jej preambuła pozostają po polsku również w wersji an
 - po potwierdzeniu aktualizacji profilu zmieniają się tylko dane kontaktowe i zgody dobrowolne; login, e-mail i obowiązkowa zgoda RODO pozostają bez zmian;
 - po potwierdzeniu unieważnienia QR stary kod przestaje działać, a po nowy paszport użytkownik kontaktuje się z administracją;
 - wnioski, głosowanie i ryneczek pozwalają wybrać logowanie PIN-em albo skanowanie QR paszportu kamerą (wymagane HTTPS i zgoda na kamerę);
+- we wszystkich przepływach potwierdzanych QR (ryneczek, Tablica, składanie wniosków, głosowanie i komentarze) niepoprawny kod pokazuje błąd i pozwala ponowić próbę; błędny format jest logowany w konsoli bez zapisywania treści kodu, a odrzucone uwierzytelnienie trafia do logu backendu;
+- w `kiosk_raspberry.html` logowanie odbywa się na osobnym ekranie bez przewijania; przycisk zamówienia pozostaje widoczny, login widać w polu, a PIN jest domyślnie ukryty z opcją podglądu; koszyk pokazuje zwięzłe podsumowanie bez listy produktów, a wybrane produkty są wyraźnie wyróżnione;
+- `kiosk_raspberry.html?lang=en` tłumaczy elementy interfejsu kiosku i udostępnia przełącznik `EN`/`PL`; przełączenie zachowuje produkty, walutę oraz kategorię, a nazwy kategorii i produktów pozostają zgodne z arkuszem `CENNIK`;
 - po odczytaniu QR kamera się wyłącza; ryneczek, głosowanie i składanie wniosku wysyłają wybraną operację od razu po skanie (głosowanie i wniosek nadal wymagają późniejszego potwierdzenia linkiem e-mailowym);
 - przy nieznanym wyniku zamówienia ryneczek informuje o konieczności sprawdzenia poczekalni przez dyżurnego; formularz nie blokuje kolejnych prób, a każde ponowne wysłanie jest nowym zamówieniem;
 - wnioski i głosy po niejednoznacznym wyniku jasno informują o możliwym zapisie, blokują ponowne wysłanie w tym formularzu i kierują do sprawdzenia poczty oraz folderu spam;

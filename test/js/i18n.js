@@ -455,19 +455,44 @@
     'Wyślij głos': 'Submit vote',
     'Sprawdź listę głosów': 'View votes',
 
+    'Wybierz produkty — zamówienie trafi do zatwierdzenia przez dyżurnego.': 'Choose products — your order will be sent to the attendant for approval.',
     'Wybierz produkty - zamówienie trafi do zatwierdzenia przez dyżurnego.': 'Choose products - your order will be sent to the attendant for approval.',
-    'Chcę użyć rycarów:': 'I want to pay with:',
     'Wybór waluty płatności': 'Choose payment currency',
-    'depozytowych (RCR)': 'deposit Ricars (RCR)',
-    'transferowych (RCRT)': 'transfer Ricars (RCRT)',
     'Wyślij zamówienie': 'Submit order',
+    'Zamów': 'Place order',
+    'Wpisz dane logowania': 'Enter login details',
+    'Potwierdź zamówienie': 'Confirm order',
+    'Wpisz login i PIN': 'Enter username and PIN',
+    'Wróć do produktów': 'Back to products',
+    'Przełącz na angielski': 'Switch to English',
+    'Kategorie produktów': 'Product categories',
+    'Produkty': 'Products',
+    'Brak produktów w tej kategorii.': 'There are no products in this category.',
+    'Brak aktywnych produktów w cenniku.': 'There are no active products in the catalogue.',
+    'Koszyk': 'Cart',
+    'pozycja': 'item',
+    'pozycje': 'items',
+    'pozycji': 'items',
+    'Razem': 'Total',
+    'Wyczyść koszyk': 'Clear cart',
+    'Brak pozycji w koszyku': 'Your cart is empty',
+    'Pokaż PIN': 'Show PIN',
+    'Ukryj': 'Hide',
+    'Klawiatura ekranowa': 'On-screen keyboard',
+    'Wpisz PIN': 'Enter PIN',
+    'Wpisz login': 'Enter username',
+    'Wyczyść pole': 'Clear field',
+    'Usuń poprzedni znak': 'Delete previous character',
+    'Pokaż cyfry i znaki': 'Show numbers and symbols',
+    'Pokaż litery': 'Show letters',
+    'Zmniejsz': 'Decrease',
+    'Zwiększ': 'Increase',
+    'Wybierz produkty, aby złożyć zamówienie.': 'Select products to place an order.',
+    'Nie udało się zachować koszyka. Nie zmieniono języka.': 'Could not preserve the cart. The language was not changed.',
     'Ta przeglądarka nie może bezpiecznie utworzyć identyfikatora zamówienia.': 'This browser cannot safely create an order ID.',
     'Nie można bezpiecznie sprawdzić tego zamówienia. Skontaktuj się z dyżurnym.': 'This order cannot be checked safely. Contact the attendant.',
     'Nie udało się potwierdzić statusu zamówienia. Podejdź do dyżurnego, który sprawdzi, czy zamówienie trafiło do poczekalni. Jeśli go tam nie ma, możesz spróbować zamówić ponownie.': 'We could not confirm the order status. Please ask the attendant to check whether it reached the queue. If it is not there, you can try placing the order again.',
-    'Brak aktywnych produktów w cenniku.': 'There are no active products in the catalogue.',
     'Nie udało się wczytać produktów.': 'Could not load products.',
-    'Zmniejsz': 'Decrease',
-    'Zwiększ': 'Increase',
     'Sprawdź login, PIN i wybrane produkty.': 'Check the username, PIN, and selected products.',
     'Nie udało się obliczyć wartości zamówienia.': 'Could not calculate the order total.',
     'Brak wystarczającego salda dla tego zamówienia.': 'Insufficient balance for this order.',
@@ -476,7 +501,9 @@
     'Przetwarzanie…': 'Processing…',
     'Wysyłanie zamówienia…': 'Sending order…',
     'Zamówienie przekazano do zatwierdzenia.': 'Your order has been sent for approval.',
+    'Zamówienie przekazane do zatwierdzenia.': 'Your order has been sent for approval.',
     'Zamówienie zostało już przekazane do zatwierdzenia.': 'This order has already been sent for approval.',
+    'Nie znaleziono użytkownika w bazie sald.': 'Could not find the user in the balance sheet.',
     'Nie udało się zapisać zamówienia.': 'Could not save the order.',
     'Nie udało się połączyć z backendem.': 'Could not connect to the service.',
 
@@ -647,7 +674,7 @@
     'Królestwo Bez Kresu · Fundacja Tradycji Miast i Wsi': 'Kingdom Without Limit · Fundacja Tradycji Miast i Wsi',
     'pon.–sob. 16:00 - 23:00': 'Mon–Sat 16:00 - 23:00',
 
-    'Chcę użyć rycarów:': 'I want to use:',
+    'Chcę użyć rycarów:': 'I want to pay with:',
     'depozytowych (RCR)': 'deposit Ricars (RCR)',
     'transferowych (RCRT)': 'transfer Ricars (RCRT)',
     'Nieaktywne konto': 'Inactive account',
@@ -694,6 +721,17 @@
     const normalized = normalizeText(value);
     if (!normalized) return value;
     if (Object.prototype.hasOwnProperty.call(map, normalized)) return value.replace(trimmed, map[normalized]);
+    const quantityPrefixes = language === 'en'
+      ? [['Liczba sztuk:', 'Quantity:'], ['Quantity:', 'Quantity:']]
+      : [['Quantity:', 'Liczba sztuk:'], ['Liczba sztuk:', 'Liczba sztuk:']];
+    const quantityPrefix = quantityPrefixes.find(function (entry) {
+      return normalized.indexOf(entry[0] + ' ') === 0;
+    });
+    if (quantityPrefix) {
+      const suffix = normalized.slice(quantityPrefix[0].length).trim();
+      const translatedSuffix = map[normalizeText(suffix)] || suffix;
+      return value.replace(trimmed, quantityPrefix[1] + ' ' + translatedSuffix);
+    }
     if (language === 'en' && /^\d+\s+aktywnych$/i.test(normalized)) return value.replace(/aktywnych/i, 'active users');
     if (language === 'pl' && /^\d+\s+active users$/i.test(normalized)) return value.replace(/active users/i, 'aktywnych');
     const prefixes = language === 'en'

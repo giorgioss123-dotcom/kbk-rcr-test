@@ -110,6 +110,20 @@
     color: var(--paper-muted);
     max-width: 52%; text-align: right; line-height: 1.55;
   }
+  .panel-header-actions {
+    display: flex; align-items: center; justify-content: flex-end;
+    flex: 0 1 52%; gap: 12px; min-width: 0;
+  }
+  .language-switch {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 auto; min-width: 48px; min-height: 44px; padding: 8px 12px;
+    border: 1px solid var(--paper-line); border-radius: 4px;
+    background: #fffdf7; color: var(--teal-deep);
+    font: 600 0.76rem 'IBM Plex Mono', monospace; letter-spacing: 0.08em;
+    cursor: pointer; transition: background 0.18s, color 0.18s;
+  }
+  .language-switch:hover { background: var(--teal-deep); color: var(--paper); }
+  .language-switch:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
   /* ── Zakładki kategorii ── */
   .category-tabs {
@@ -177,7 +191,6 @@
   }
   @media (min-width: 720px) {
     #products { grid-template-columns: 1fr 1fr; }
-    #products > .product:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 
   .product {
@@ -190,8 +203,9 @@
     transition: background 0.15s, box-shadow 0.15s;
   }
   .product.is-selected {
-    background: rgba(26, 90, 107, 0.045);
-    box-shadow: inset 3px 0 0 var(--teal-deep);
+    background: rgba(26, 90, 107, 0.14);
+    box-shadow: inset 4px 0 0 var(--teal-deep);
+    border-bottom-color: rgba(26, 90, 107, 0.28);
   }
 
   .product-info {
@@ -265,7 +279,7 @@
   .cart-card {
     flex-shrink: 0;
     margin: auto 0 0;              /* ← margin-top: auto = koszyk na dole */
-    padding: 12px 16px 14px;
+    padding: 10px 12px 12px;
     background: #fffdf7;
     border: 1px solid var(--paper-line);
     border-left: 4px solid var(--teal-deep);
@@ -280,16 +294,10 @@
     align-items: center;
     gap: 12px 16px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
-    padding-bottom: 10px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--paper-line);
   }
-  .cart-card.is-empty .cart-card-header {
-    margin-bottom: 6px;
-    padding-bottom: 0;
-    border-bottom-color: transparent;
-  }
-
   .cart-card-header-left {
     display: flex; align-items: baseline; gap: 10px;
     min-width: 0;
@@ -344,83 +352,14 @@
   }
   .cart-clear-button:focus-visible { outline: 2px solid var(--neg); outline-offset: 2px; }
   .cart-clear-button svg { flex-shrink: 0; }
-
-  .cart-card-empty-text {
-    margin: 0 0 4px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.76rem; color: var(--paper-muted);
-    line-height: 1.5;
-  }
-
-  /* Pozycje koszyka — z bezpiecznikiem scrolla */
-  .cart-card-items {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: 1fr;
-    column-gap: 28px;
-    max-height: 30vh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--paper-line) transparent;
-  }
-  .cart-card-items::-webkit-scrollbar { width: 5px; }
-  .cart-card-items::-webkit-scrollbar-thumb {
-    background: var(--paper-line);
-    border-radius: 3px;
-  }
-  @media (min-width: 720px) {
-    .cart-card-items { grid-template-columns: 1fr 1fr; }
-  }
-  .cart-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 10px; align-items: center;
-    padding: 7px 2px;
-    border-bottom: 1px solid var(--paper-line);
-    font-size: 0.9rem;
-  }
-  .cart-item:last-child { border-bottom: 0; }
-  .cart-item-name {
-    font-family: 'Archivo', sans-serif;
-    font-weight: 600;
-    font-size: 0.92rem;
-    color: var(--paper-ink);
-    min-width: 0;
-    word-break: break-word;
-  }
-  .cart-item-qty { display: flex; align-items: center; gap: 3px; }
-  .cart-qty-button {
-    width: 28px; height: 28px;
-    border: 1px solid var(--teal-deep);
-    background: transparent; color: var(--teal-deep);
-    font-family: 'Anton', sans-serif;
-    font-size: 14px; line-height: 1;
-    cursor: pointer; padding: 0;
-    transition: background 0.15s, color 0.15s;
-  }
-  .cart-qty-button:hover { background: var(--teal-deep); color: var(--paper); }
-  .cart-item-qty-value {
-    min-width: 26px; text-align: center;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.88rem; font-weight: 600;
-    color: var(--paper-ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .cart-item-total {
-    font-family: 'Archivo', sans-serif;
-    font-size: 0.9rem; font-weight: 700;
-    color: var(--teal-deep);
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
+  .cart-clear-button.is-reserved { visibility: hidden; }
 
   .cart-card-footer {
     flex-shrink: 0;
     display: flex;
     justify-content: center;
-    margin-top: 10px;
-    padding-top: 12px;
-    border-top: 1px solid var(--paper-line);
+    margin-top: 8px;
+    padding-top: 8px;
   }
   #open-checkout {
     min-width: 200px;
@@ -466,6 +405,41 @@
     display: flex; flex-direction: column;
     position: relative;
     overflow: hidden;
+  }
+  .checkout-modal.auth-entry {
+    align-items: stretch; justify-content: stretch;
+    padding: 0; overflow: hidden;
+  }
+  .checkout-modal.auth-entry .checkout-card {
+    width: 100%; height: 100vh; height: 100dvh;
+    max-height: 100vh; max-height: 100dvh;
+    border: 0; box-shadow: none;
+  }
+  .checkout-modal.auth-entry .checkout-header {
+    align-items: center;
+    gap: 10px;
+    padding: 8px clamp(12px, 3vw, 24px);
+  }
+  .checkout-modal.auth-entry .checkout-title {
+    font-size: clamp(1.15rem, 3vh, 1.4rem);
+  }
+  .checkout-modal.auth-entry .checkout-body { display: none; }
+  .checkout-modal.auth-entry .checkout-footer {
+    padding: 8px clamp(12px, 3vw, 24px);
+  }
+  .checkout-back {
+    flex: 0 0 auto;
+    min-height: 44px; padding: 8px 12px;
+    border: 1px solid var(--paper-line);
+    background: transparent; color: var(--teal-deep);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; font-weight: 600;
+    cursor: pointer;
+  }
+  .checkout-back[hidden] { display: none; }
+  .checkout-back:focus-visible,
+  .credential-pin-visibility:focus-visible {
+    outline: 2px solid var(--teal); outline-offset: 2px;
   }
   .checkout-card::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0;
@@ -612,6 +586,82 @@
   }
   input:focus { outline: none; border-color: var(--teal); }
 
+  .credential-entry[hidden] { display: none; }
+  .checkout-modal.auth-entry .credential-entry:not([hidden]) {
+    flex: 1 1 0; min-height: 0;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px; overflow: hidden;
+    padding: 0 clamp(12px, 3vw, 24px) 6px;
+  }
+  .credential-fields {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end; gap: 12px;
+  }
+  .credential-field-heading {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 4px;
+  }
+  .credential-field-heading label { margin: 0; }
+  .credential-fields .auth-input {
+    min-height: clamp(44px, 9vh, 60px);
+    padding: 8px 10px; font-size: 1rem;
+  }
+  .credential-keyboard {
+    min-height: 0; padding: 6px;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    gap: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: var(--teal-deep); color: var(--paper);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  }
+  .credential-keyboard[hidden] { display: none; }
+  .credential-keyboard-header {
+    display: flex; align-items: center;
+    min-height: 30px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .credential-pin-visibility {
+    flex: 0 0 auto; min-height: 36px; padding: 5px 8px;
+    border: 1px solid var(--paper-line);
+    background: transparent; color: var(--teal-deep);
+    font: 600 0.72rem 'IBM Plex Mono', monospace; cursor: pointer;
+  }
+  .credential-pin-visibility[hidden] { display: none; }
+  .credential-keyboard-keys {
+    display: grid;
+    grid-template-rows: repeat(var(--keyboard-rows, 4), minmax(44px, 1fr));
+    gap: 4px;
+    min-height: 0;
+  }
+  .credential-keyboard-row { display: flex; justify-content: center; gap: 3px; min-height: 0; }
+  .credential-key {
+    flex: 1 1 0; min-width: 0; min-height: 44px; height: 100%;
+    padding: 4px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.12); color: var(--paper);
+    font-family: 'Archivo', sans-serif; font-size: clamp(0.78rem, 2.4vw, 1rem); font-weight: 700;
+    cursor: pointer; touch-action: manipulation;
+  }
+  .credential-key:hover { background: rgba(255, 255, 255, 0.22); }
+  .credential-key:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .credential-key.wide { flex: 1.7 1 0; font-size: 0.8rem; }
+  .credential-key.primary { background: var(--gold); color: var(--teal-deep); }
+  .credential-keyboard.is-pin { width: min(420px, 100%); justify-self: center; }
+  .credential-keyboard.is-pin .credential-keyboard-keys {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(44px, 1fr));
+  }
+  .credential-keyboard.is-pin .credential-keyboard-row { display: contents; }
+  .credential-keyboard.is-compact .credential-keyboard-keys {
+    grid-template-rows: repeat(var(--keyboard-rows), minmax(36px, 1fr));
+  }
+  .checkout-card.busy .credential-entry,
+  .checkout-card.busy .checkout-back {
+    pointer-events: none; opacity: 0.6;
+  }
+
   button#submit {
     width: 100%;
     border: 1px solid var(--teal-deep);
@@ -626,6 +676,15 @@
   }
   button#submit:hover:not(:disabled) { background: transparent; color: var(--teal-deep); }
   button#submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  @media (max-height: 460px) {
+    .checkout-modal.auth-entry .checkout-header { padding-top: 4px; padding-bottom: 4px; }
+    .checkout-modal.auth-entry .checkout-footer { padding-top: 4px; padding-bottom: 4px; }
+    .credential-fields .auth-input { min-height: 40px; }
+    .credential-keyboard-keys { grid-template-rows: repeat(var(--keyboard-rows, 4), minmax(36px, 1fr)); }
+    .credential-keyboard.is-pin .credential-keyboard-keys { grid-template-rows: repeat(4, minmax(36px, 1fr)); }
+    .credential-key { min-height: 36px; }
+  }
 
   .status-box {
     border: 1px solid var(--paper-line);
@@ -646,6 +705,7 @@
     background: rgba(6, 29, 35, 0.78);
     backdrop-filter: blur(8px);
   }
+  .checkout-modal:not(.hidden) ~ .kbk-feedback-fab { display: none; }
   .status-modal.hidden { display: none; }
   .status-modal-card {
     width: min(460px, 100%);
@@ -673,7 +733,6 @@
   main.busy .category-tab,
   main.busy .qty-button,
   main.busy .qty-value,
-  main.busy .cart-qty-button,
   main.busy .cart-clear-button,
   main.busy #open-checkout {
     pointer-events: none;
@@ -700,12 +759,11 @@
     .wrap { padding: 12px; }
     main { padding: 18px 16px 18px; }
     .subtitle { max-width: 100%; text-align: left; }
+    .panel-header-actions { flex: 1 1 100%; justify-content: space-between; }
+    .panel-header-actions .subtitle { flex: 1 1 auto; }
     .cart-card-header { gap: 8px; }
     .cart-card-header-right { gap: 10px; }
     .cart-card-total-label { display: none; }
-    .cart-item { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
-    .cart-item-total { grid-column: 1 / -1; text-align: right; }
-    .cart-card-items { max-height: 26vh; }
     .checkout-modal { padding: 10px; }
     .checkout-card { max-height: calc(100vh - 20px); }
     .checkout-header { padding: 18px 16px 14px; }
@@ -737,7 +795,10 @@
           <h1>Ryneczek</h1>
         </div>
       </div>
-      <p class="subtitle">Wybierz produkty — zamówienie trafi do zatwierdzenia przez dyżurnego.</p>
+      <div class="panel-header-actions">
+        <p class="subtitle">Wybierz produkty — zamówienie trafi do zatwierdzenia przez dyżurnego.</p>
+        <button id="language-switch" class="language-switch" type="button" aria-label="Przełącz na angielski">EN</button>
+      </div>
     </header>
 
     <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Kategorie produktów" hidden></div>
@@ -753,6 +814,7 @@
 <div class="checkout-modal hidden" id="checkout-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="checkout-title">
   <div class="checkout-card" id="checkout-card">
     <header class="checkout-header">
+      <button class="checkout-back" type="button" id="credential-back" hidden>← Wróć</button>
       <div class="checkout-header-text">
         <h2 class="checkout-title" id="checkout-title">Potwierdź zamówienie</h2>
         <p class="checkout-summary" id="checkout-summary">—</p>
@@ -773,18 +835,30 @@
         <div id="rewardAuth"></div>
       </section>
 
-      <div class="row">
-        <div id="rewardLoginField">
+      <div id="processing-status" class="status-box hidden" role="status" aria-live="polite"></div>
+    </div>
+
+    <div id="credential-entry" class="credential-entry" hidden>
+      <div class="credential-fields">
+        <div id="rewardLoginField" class="credential-field">
           <label for="login">Login</label>
-          <input id="login" class="auth-input" autocomplete="username">
+          <input id="login" class="auth-input" inputmode="none" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false">
         </div>
-        <div id="rewardPinField">
-          <label for="pin">PIN</label>
-          <input id="pin" class="auth-input" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+        <div id="rewardPinField" class="credential-field">
+          <div class="credential-field-heading">
+            <label for="pin">PIN</label>
+            <button id="credential-pin-visibility" class="credential-pin-visibility" type="button" aria-controls="pin" aria-pressed="false" hidden>Pokaż PIN</button>
+          </div>
+          <input id="pin" class="auth-input" type="password" inputmode="none" maxlength="6" autocomplete="current-password">
         </div>
       </div>
 
-      <div id="processing-status" class="status-box hidden" role="status" aria-live="polite"></div>
+      <div id="credential-keyboard" class="credential-keyboard" role="group" aria-label="Klawiatura ekranowa" hidden>
+        <div class="credential-keyboard-header">
+          <span id="credential-keyboard-title"></span>
+        </div>
+        <div id="credential-keyboard-keys" class="credential-keyboard-keys"></div>
+      </div>
     </div>
 
     <footer class="checkout-footer">
@@ -806,7 +880,7 @@
 <script src="js/shared.js?v=20261001-1"></script>
 <script src="js/pin-reset.js?v=20260930-1"></script>
 <script src="js/vendor/jsQR-1.4.0.js"></script>
-<script src="js/qr-auth.js?v=20261125-9"></script>
+<script src="js/qr-auth.js?v=20261217-1"></script>
 <script>
   const APP_CONFIG = window.KBK_APP_CONFIG;
   const PUBLIC_SHEET_IDS = window.KBK_PUBLIC_SHEET_IDS;
@@ -821,6 +895,8 @@
   const checkoutModal = document.getElementById('checkout-modal');
   const checkoutCard = document.getElementById('checkout-card');
   const checkoutClose = document.getElementById('checkout-close');
+  const credentialBack = document.getElementById('credential-back');
+  const checkoutTitle = document.getElementById('checkout-title');
   const checkoutSummary = document.getElementById('checkout-summary');
   const processingStatus = document.getElementById('processing-status');
   const statusModal = document.getElementById('status-modal');
@@ -833,6 +909,177 @@
 
   const loginInput = document.getElementById('login');
   const pinInput = document.getElementById('pin');
+  const credentialEntry = document.getElementById('credential-entry');
+  const credentialKeyboard = document.getElementById('credential-keyboard');
+  const credentialKeyboardTitle = document.getElementById('credential-keyboard-title');
+  const credentialPinVisibility = document.getElementById('credential-pin-visibility');
+  const credentialKeyboardKeys = document.getElementById('credential-keyboard-keys');
+  let credentialKeyboardTarget = null;
+  let credentialKeyboardPinVisible = false;
+  let credentialKeyboardLayoutMode = 'letters';
+  let credentialEntryActive = false;
+
+  function createCredentialKey(label, value, action, className) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'credential-key' + (className ? ' ' + className : '');
+    button.textContent = label;
+    if (value !== null) button.dataset.keyValue = value;
+    if (action) {
+      button.dataset.keyAction = action;
+      if (action === 'backspace') button.setAttribute('aria-label', 'Usuń poprzedni znak');
+      else if (action === 'clear') button.setAttribute('aria-label', 'Wyczyść pole');
+      else if (action === 'layout') {
+        button.setAttribute('aria-label', label === '123' ? 'Pokaż cyfry i znaki' : 'Pokaż litery');
+      }
+    }
+    return button;
+  }
+  function appendCredentialKeyRow(keys) {
+    var row = document.createElement('div');
+    row.className = 'credential-keyboard-row';
+    keys.forEach(function (key) {
+      row.appendChild(createCredentialKey(key.label, key.value, key.action, key.className));
+    });
+    credentialKeyboardKeys.appendChild(row);
+  }
+  function credentialCharacterRows(characters) {
+    var values = characters.split('');
+    if (window.innerWidth <= 520) {
+      var compactRows = [];
+      while (values.length) compactRows.push(values.splice(0, 5));
+      return compactRows;
+    }
+    return [values];
+  }
+  function credentialCharacterKeys(characters) {
+    return characters.map(function (character) {
+      return {label: character, value: character};
+    });
+  }
+  function renderCredentialKeyboard(input) {
+    credentialKeyboardKeys.innerHTML = '';
+    credentialKeyboard.classList.toggle('is-pin', input === pinInput);
+    credentialKeyboard.classList.toggle('is-compact', window.innerWidth <= 520);
+    credentialPinVisibility.hidden = input !== pinInput;
+    setCredentialKeyboardPinVisible(false);
+
+    if (input === pinInput) {
+      credentialKeyboardTitle.textContent = 'Wpisz PIN';
+      [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']].forEach(function (digits) {
+        appendCredentialKeyRow(credentialCharacterKeys(digits));
+      });
+      appendCredentialKeyRow([
+        {label: 'Wyczyść', value: null, action: 'clear', className: 'wide'},
+        {label: '0', value: '0'},
+        {label: '⌫', value: null, action: 'backspace', className: 'wide'}
+      ]);
+      credentialKeyboardKeys.style.setProperty('--keyboard-rows', '4');
+    } else {
+      credentialKeyboardTitle.textContent = 'Wpisz login';
+      var characterRows = credentialKeyboardLayoutMode === 'letters'
+        ? ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
+        : ['1234567890', '._-'];
+      var rows = [];
+      characterRows.forEach(function (characters) {
+        credentialCharacterRows(characters).forEach(function (row) {
+          rows.push(credentialCharacterKeys(row));
+        });
+      });
+      rows.push(credentialKeyboardLayoutMode === 'letters'
+        ? [
+            {label: '123', value: null, action: 'layout', className: 'wide'},
+            {label: '-', value: '-'},
+            {label: '_', value: '_'},
+            {label: '.', value: '.'},
+            {label: '⌫', value: null, action: 'backspace', className: 'wide'},
+            {label: 'Wyczyść', value: null, action: 'clear', className: 'wide'}
+          ]
+        : [
+            {label: 'ABC', value: null, action: 'layout', className: 'wide'},
+            {label: '⌫', value: null, action: 'backspace', className: 'wide'},
+            {label: 'Wyczyść', value: null, action: 'clear', className: 'wide'}
+          ]);
+      rows.forEach(appendCredentialKeyRow);
+      credentialKeyboardKeys.style.setProperty('--keyboard-rows', String(rows.length));
+    }
+  }
+  function setCredentialKeyboardPinVisible(visible) {
+    credentialKeyboardPinVisible = !!visible;
+    pinInput.type = credentialKeyboardPinVisible ? 'text' : 'password';
+    credentialPinVisibility.textContent = credentialKeyboardPinVisible ? 'Ukryj' : 'Pokaż PIN';
+    credentialPinVisibility.setAttribute('aria-pressed', String(credentialKeyboardPinVisible));
+  }
+  function showCredentialKeyboard(input) {
+    credentialKeyboardTarget = input;
+    renderCredentialKeyboard(input);
+    credentialKeyboard.hidden = false;
+  }
+  function hideCredentialKeyboard() {
+    credentialKeyboard.hidden = true;
+    credentialKeyboardTarget = null;
+    setCredentialKeyboardPinVisible(false);
+  }
+  function dispatchCredentialInput() {
+    credentialKeyboardTarget.dispatchEvent(new Event('input', {bubbles: true}));
+  }
+  function insertCredentialText(text) {
+    if (!credentialKeyboardTarget) return;
+    var input = credentialKeyboardTarget;
+    var start = input.selectionStart === null ? input.value.length : input.selectionStart;
+    var end = input.selectionEnd === null ? start : input.selectionEnd;
+    var available = input.maxLength < 0
+      ? text.length
+      : Math.max(0, input.maxLength - (input.value.length - (end - start)));
+    var inserted = text.slice(0, available);
+    input.value = input.value.slice(0, start) + inserted + input.value.slice(end);
+    var cursor = start + inserted.length;
+    input.setSelectionRange(cursor, cursor);
+    dispatchCredentialInput();
+  }
+  [loginInput, pinInput].forEach(function (input) {
+    input.addEventListener('focus', function () { showCredentialKeyboard(input); });
+    input.addEventListener('blur', function () {
+      window.setTimeout(function () {
+        if (credentialKeyboard.contains(document.activeElement)) return;
+        if (document.activeElement !== loginInput && document.activeElement !== pinInput) {
+          hideCredentialKeyboard();
+        }
+      }, 0);
+    });
+  });
+  credentialKeyboard.addEventListener('mousedown', function (event) {
+    event.preventDefault();
+  });
+  credentialKeyboard.addEventListener('click', function (event) {
+    var button = event.target.closest('.credential-key');
+    if (!button || !credentialKeyboardTarget) return;
+    var action = button.dataset.keyAction;
+    if (action === 'layout') {
+      credentialKeyboardLayoutMode = credentialKeyboardLayoutMode === 'letters' ? 'numbers' : 'letters';
+      renderCredentialKeyboard(credentialKeyboardTarget);
+    } else if (action === 'clear') {
+      credentialKeyboardTarget.value = '';
+      dispatchCredentialInput();
+    } else if (action === 'backspace') {
+      var input = credentialKeyboardTarget;
+      var start = input.selectionStart === null ? input.value.length : input.selectionStart;
+      var end = input.selectionEnd === null ? start : input.selectionEnd;
+      if (start === end && start > 0) start--;
+      input.value = input.value.slice(0, start) + input.value.slice(end);
+      input.setSelectionRange(start, start);
+      dispatchCredentialInput();
+    } else if (button.dataset.keyValue) {
+      insertCredentialText(button.dataset.keyValue);
+    }
+  });
+  credentialPinVisibility.addEventListener('mousedown', function (event) { event.preventDefault(); });
+  credentialPinVisibility.addEventListener('click', function () {
+    setCredentialKeyboardPinVisible(!credentialKeyboardPinVisible);
+  });
+  window.addEventListener('resize', function () {
+    if (credentialKeyboardTarget && !credentialKeyboard.hidden) renderCredentialKeyboard(credentialKeyboardTarget);
+  });
 
   const rewardAuth = window.KBKQrAuth.create({
     mountId:'rewardAuth',
@@ -860,6 +1107,43 @@
   let selectedCurrency = 'RCR';
   let qrScanOrder = null;
   let orderInProgress = false;
+  const kioskLanguage = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'pl';
+  const languageSwitchStateKey = 'kbk-kiosk-language-switch-state';
+  const languageSwitch = document.getElementById('language-switch');
+  let languageSwitchState = null;
+
+  languageSwitch.textContent = kioskLanguage === 'en' ? 'PL' : 'EN';
+  languageSwitch.setAttribute('aria-label', kioskLanguage === 'en' ? 'Switch to Polish' : 'Przełącz na angielski');
+  languageSwitch.addEventListener('click', function () {
+    try {
+      sessionStorage.setItem(languageSwitchStateKey, JSON.stringify({
+        quantities: quantities,
+        currency: selectedCurrency,
+        category: activeCategory
+      }));
+    } catch (error) {
+      console.error('Nie udało się zachować koszyka podczas zmiany języka.', error);
+      showMessage('Nie udało się zachować koszyka. Nie zmieniono języka.', 'error');
+      return;
+    }
+
+    var next = new URL(window.location.href);
+    next.searchParams.set('lang', kioskLanguage === 'en' ? 'pl' : 'en');
+    window.location.assign(next.toString());
+  });
+
+  try {
+    var savedLanguageState = sessionStorage.getItem(languageSwitchStateKey);
+    if (savedLanguageState) {
+      languageSwitchState = JSON.parse(savedLanguageState);
+      sessionStorage.removeItem(languageSwitchStateKey);
+      if (!languageSwitchState || typeof languageSwitchState !== 'object' || Array.isArray(languageSwitchState)) {
+        languageSwitchState = null;
+      }
+    }
+  } catch (error) {
+    console.error('Nie udało się odczytać koszyka po zmianie języka.', error);
+  }
 
   function formatMoney(n, currency) {
     var num = Number(n);
@@ -879,6 +1163,10 @@
     var mod10 = n % 10, mod100 = n % 100;
     if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
     return many;
+  }
+  function positionCountLabel(count) {
+    if (kioskLanguage === 'en') return count + ' ' + (count === 1 ? 'item' : 'items');
+    return count + ' ' + pluralizePl(count, 'pozycja', 'pozycje', 'pozycji');
   }
   function getSelectedOrderTotal() {
     return allProducts.reduce(function (sum, p) {
@@ -928,12 +1216,13 @@
     }
 
     if (total <= 0) {
-      submitBtn.textContent = 'Zamów';
+      submitBtn.textContent = kioskLanguage === 'en' ? 'Place order' : 'Zamów';
       submitBtn.disabled = true;
     } else {
       var money = formatMoney(total, selectedCurrency);
-      var label = 'Zamów · ' + money;
-      if (rewardAuth && rewardAuth.isQrMode()) label = 'Zeskanuj QR · ' + money;
+      var label = (kioskLanguage === 'en' ? 'Place order · ' : 'Zamów · ') + money;
+      if (rewardAuth && rewardAuth.isQrMode()) label = (kioskLanguage === 'en' ? 'Scan QR · ' : 'Zeskanuj QR · ') + money;
+      else if (!credentialEntryActive) label = kioskLanguage === 'en' ? 'Enter login details' : 'Wpisz dane logowania';
       submitBtn.textContent = label;
       submitBtn.disabled = false;
     }
@@ -945,11 +1234,11 @@
     var count = items.length;
     var total = getSelectedOrderTotal();
     if (count === 0) {
-      checkoutSummary.textContent = 'Brak pozycji w koszyku';
+      checkoutSummary.textContent = kioskLanguage === 'en' ? 'Your cart is empty' : 'Brak pozycji w koszyku';
     } else {
-      checkoutSummary.textContent =
-        count + ' ' + pluralizePl(count, 'pozycja', 'pozycje', 'pozycji') +
-        ' · razem ' + formatMoney(total, selectedCurrency);
+      checkoutSummary.textContent = kioskLanguage === 'en'
+        ? positionCountLabel(count) + ' · total ' + formatMoney(total, selectedCurrency)
+        : positionCountLabel(count) + ' · razem ' + formatMoney(total, selectedCurrency);
     }
   }
   function setOrderControlsDisabled(disabled) {
@@ -958,6 +1247,7 @@
   }
 
   function onAuthModeChange(mode) {
+    if (mode === 'qr') hideCredentialKeyboard();
     if (mode === 'pin') {
       qrScanOrder = null;
       if (!orderInProgress) {
@@ -1056,6 +1346,11 @@
   function openCheckout() {
     if (orderInProgress) return;
     if (getSelectedOrderTotal() <= 0) return;
+    credentialEntryActive = false;
+    credentialEntry.hidden = true;
+    credentialBack.hidden = true;
+    checkoutModal.classList.remove('auth-entry');
+    checkoutTitle.textContent = 'Potwierdź zamówienie';
     updateCheckoutSummary();
     updateCheckoutCtas();
     checkoutModal.classList.remove('hidden');
@@ -1065,8 +1360,37 @@
       onEscape: closeCheckout
     });
   }
+  function enterCredentialEntry() {
+    if (orderInProgress || rewardAuth.isQrMode()) return;
+    credentialEntryActive = true;
+    credentialKeyboardLayoutMode = 'letters';
+    credentialEntry.hidden = false;
+    credentialBack.hidden = false;
+    checkoutTitle.textContent = 'Wpisz login i PIN';
+    checkoutModal.classList.add('auth-entry');
+    updateCheckoutCtas();
+    loginInput.focus();
+  }
+  function leaveCredentialEntry() {
+    if (orderInProgress) return;
+    hideCredentialKeyboard();
+    credentialEntryActive = false;
+    credentialEntry.hidden = true;
+    credentialBack.hidden = true;
+    checkoutModal.classList.remove('auth-entry');
+    checkoutTitle.textContent = 'Potwierdź zamówienie';
+    updateCheckoutCtas();
+    submitBtn.focus();
+  }
+  credentialBack.addEventListener('click', leaveCredentialEntry);
   function closeCheckout(force) {
     if (orderInProgress && !force) return;
+    hideCredentialKeyboard();
+    credentialEntryActive = false;
+    credentialEntry.hidden = true;
+    credentialBack.hidden = true;
+    checkoutModal.classList.remove('auth-entry');
+    checkoutTitle.textContent = 'Potwierdź zamówienie';
     window.KBKQrAuth.stopAll();
     if (rewardAuth && rewardAuth.isQrMode()) rewardAuth.clearStatus();
     qrScanOrder = null;
@@ -1119,7 +1443,7 @@
         + '</div>'
         + '<div class="qty-control">'
         +   '<button type="button" class="qty-button" data-action="decrement" data-name="' + safeName + '" aria-label="Zmniejsz">−</button>'
-        +   '<input class="qty-value" type="text" value="' + qty + '" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Liczba sztuk: ' + safeName + '" data-name="' + safeName + '">'
+        +   '<input class="qty-value" type="text" value="' + qty + '" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="' + (kioskLanguage === 'en' ? 'Quantity: ' : 'Liczba sztuk: ') + safeName + '" data-name="' + safeName + '">'
         +   '<button type="button" class="qty-button" data-action="increment" data-name="' + safeName + '" aria-label="Zwiększ">+</button>'
         + '</div></div>';
     }).join('');
@@ -1137,6 +1461,25 @@
       }
       productsByCategory[cat].push(p);
     });
+
+    if (languageSwitchState) {
+      var savedQuantities = languageSwitchState.quantities;
+      if (savedQuantities && typeof savedQuantities === 'object' && !Array.isArray(savedQuantities)) {
+        allProducts.forEach(function (product) {
+          var qty = clampQuantity(savedQuantities[product.name]);
+          if (qty > 0) quantities[product.name] = qty;
+        });
+      }
+      if (languageSwitchState.currency === 'RCR' || languageSwitchState.currency === 'RCRT') {
+        selectedCurrency = languageSwitchState.currency;
+      }
+      if (typeof languageSwitchState.category === 'string'
+        && Object.prototype.hasOwnProperty.call(productsByCategory, languageSwitchState.category)) {
+        activeCategory = languageSwitchState.category;
+      }
+      languageSwitchState = null;
+      updateCurrencyButtons();
+    }
 
     if (allProducts.length === 0) {
       productsEl.innerHTML = '<div class="product is-placeholder">Brak aktywnych produktów w cenniku.</div>';
@@ -1184,38 +1527,25 @@
       .filter(function (p) { return getQty(p.name) > 0; })
       .map(function (p) { return { name: p.name, qty: getQty(p.name), cost: p.cost }; });
 
-    if (items.length === 0) {
-      cartCardEl.classList.add('is-empty');
-      cartCardEl.innerHTML = ''
-        + '<div class="cart-card-header">'
-        +   '<div class="cart-card-header-left">'
-        +     '<span class="cart-card-title">Koszyk</span>'
-        +     '<span class="cart-card-count">0 pozycji</span>'
-        +   '</div>'
-        + '</div>'
-        + '<p class="cart-card-empty-text">Dodaj produkty z listy powyżej, aby rozpocząć zamówienie.</p>'
-        + '<div class="cart-card-footer">'
-        +   '<button id="open-checkout" type="button" disabled>Zamów</button>'
-        + '</div>';
-      return;
-    }
-
-    cartCardEl.classList.remove('is-empty');
     var total = items.reduce(function (s, it) { return s + it.cost * it.qty; }, 0);
     var positions = items.length;
+    cartCardEl.classList.toggle('is-empty', positions === 0);
+    cartCardEl.setAttribute('aria-label', kioskLanguage === 'en'
+      ? 'Cart, ' + positionCountLabel(positions) + ', total ' + formatMoney(total, selectedCurrency)
+      : 'Koszyk, ' + positionCountLabel(positions) + ', razem ' + formatMoney(total, selectedCurrency));
 
     cartCardEl.innerHTML = ''
       + '<div class="cart-card-header">'
       +   '<div class="cart-card-header-left">'
       +     '<span class="cart-card-title">Koszyk</span>'
-      +     '<span class="cart-card-count">' + positions + ' ' + pluralizePl(positions, 'pozycja', 'pozycje', 'pozycji') + '</span>'
+      +     '<span class="cart-card-count">' + positionCountLabel(positions) + '</span>'
       +   '</div>'
       +   '<div class="cart-card-header-right">'
       +     '<div class="cart-card-total">'
       +       '<span class="cart-card-total-label">Razem</span>'
       +       '<span class="cart-card-total-value">' + formatMoney(total, selectedCurrency) + '</span>'
       +     '</div>'
-      +     '<button type="button" class="cart-clear-button">'
+      +     '<button type="button" class="cart-clear-button' + (positions ? '' : ' is-reserved') + '" aria-label="Wyczyść koszyk"' + (positions ? '' : ' disabled aria-hidden="true" tabindex="-1"') + '>'
       +       '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">'
       +         '<path d="M2 2 L10 10 M10 2 L2 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
       +       '</svg>'
@@ -1223,22 +1553,8 @@
       +     '</button>'
       +   '</div>'
       + '</div>'
-      + '<ul class="cart-card-items">'
-      +   items.map(function (it) {
-            var safeName = escapeHtml(it.name);
-            return '<li class="cart-item">'
-              + '<span class="cart-item-name">' + safeName + '</span>'
-              + '<div class="cart-item-qty">'
-              +   '<button type="button" class="cart-qty-button" data-action="decrement" data-name="' + safeName + '" aria-label="Zmniejsz">−</button>'
-              +   '<span class="cart-item-qty-value">' + it.qty + '</span>'
-              +   '<button type="button" class="cart-qty-button" data-action="increment" data-name="' + safeName + '" aria-label="Zwiększ">+</button>'
-              + '</div>'
-              + '<span class="cart-item-total">' + formatMoney(it.cost * it.qty, selectedCurrency) + '</span>'
-              + '</li>';
-          }).join('')
-      + '</ul>'
       + '<div class="cart-card-footer">'
-      +   '<button id="open-checkout" type="button">Zamów</button>'
+      +   '<button id="open-checkout" type="button"' + (positions ? '' : ' disabled') + '>Zamów</button>'
       + '</div>';
   }
 
@@ -1317,14 +1633,6 @@
 
   cartCardEl.addEventListener('click', function (event) {
     if (orderInProgress) return;
-    var qtyBtn = event.target.closest('.cart-qty-button');
-    if (qtyBtn) {
-      var name = qtyBtn.dataset.name;
-      var current = getQty(name);
-      var next = qtyBtn.dataset.action === 'increment' ? current + 1 : current - 1;
-      setQty(name, next);
-      return;
-    }
     if (event.target.closest('.cart-clear-button')) {
       clearCart();
       return;
@@ -1418,6 +1726,11 @@
       rewardAuth.startScan();
       return;
     }
+    if (!credentialEntryActive) {
+      enterCredentialEntry();
+      return;
+    }
+    hideCredentialKeyboard();
     var credentials = rewardAuth.credentials();
     if (!credentials || !credentials.login || !/^\d{6}$/.test(credentials.pin)) {
       showMessage('Wybierz metodę uwierzytelnienia, podaj wymagane dane i wybierz produkt.', 'error');
@@ -1432,6 +1745,6 @@
   });
 </script>
 <script src="js/community.js?v=20261118-2"></script>
-<script src="js/i18n.js?v=20261112-1"></script>
+<script src="js/i18n.js?v=20261222-7"></script>
 </body>
 </html>

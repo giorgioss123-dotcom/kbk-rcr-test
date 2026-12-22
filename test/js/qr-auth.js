@@ -42,6 +42,7 @@
     var qrHash = '';
     var stream = null;
     var cameraStarting = false;
+    var invalidQrLogged = false;
     var animationFrame = null;
     var video;
     var canvas;
@@ -81,6 +82,7 @@
         '.qr-auth-method.active{background:var(--teal-deep);color:var(--paper,#f4eee0)}' +
         '.qr-auth-pin-fields[hidden],.qr-auth-scanner[hidden]{display:none!important}' +
         '.qr-auth-status{font-size:.9rem;margin:12px 0;color:var(--paper-ink,#1a252a)}' +
+        '.qr-auth-status.error{color:var(--neg-dk,#a44650);font-weight:600}' +
         '.qr-auth-result{display:flex;align-items:flex-start;gap:12px;padding:16px;border:2px solid var(--pos,#4d7a5f);border-radius:8px;background:rgba(77,122,95,.12)}' +
         '.qr-auth-result-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--pos,#4d7a5f);color:#fff;font-size:1.2rem;font-weight:700}' +
         '.qr-auth-result-content{display:flex;flex-direction:column;gap:6px;min-width:0}' +
@@ -103,6 +105,20 @@
     qrButton = mount.querySelector('[data-auth-method="qr"]');
     pinButton = mount.querySelector('[data-auth-method="pin"]');
     if (methodLabel) methodLabel.textContent = options.methodLabel;
+
+    function setStatus(message, type) {
+      status.textContent = message;
+      status.classList.toggle('error', type === 'error');
+    }
+
+    function logInvalidQrFormat() {
+      if (invalidQrLogged) return;
+      invalidQrLogged = true;
+      console.warn('Odrzucono kod QR o nieprawidłowym formacie.', {
+        event: 'invalid_qr_format',
+        authMount: options.mountId
+      });
+    }
 
     function stopCamera() {
       var wasActive = !!stream || cameraStarting;
@@ -134,7 +150,7 @@
       pinButton.classList.toggle('active', mode === 'pin');
       pinButton.setAttribute('aria-pressed', String(mode === 'pin'));
       if (confirmButton) confirmButton.classList.remove('qr-auth-confirm-ready');
-      status.textContent = '';
+      setStatus('');
       confirmationSummary = null;
       if (typeof options.onModeChange === 'function') options.onModeChange(mode);
       if (mode === 'qr') {
@@ -146,13 +162,14 @@
     function acceptPayload(payload) {
       var scanned = normalizeQrHashPayload(payload);
       if (!scanned) {
-        status.textContent = 'Ten kod QR nie jest prawidłowym kodem paszportu.';
+        setStatus('Ten kod QR nie jest prawidłowym kodem paszportu.', 'error');
+        logInvalidQrFormat();
         return false;
       }
       stopCamera();
       if (typeof options.onQrScan === 'function') {
         qrHash = '';
-        status.textContent = 'Kod QR odczytany. Wysyłanie zamówienia…';
+        setStatus('Kod QR odczytany. Wysyłanie zamówienia…');
         options.onQrScan(scanned);
         return true;
       }
@@ -161,6 +178,7 @@
       var summary = typeof options.getConfirmationSummary === 'function'
         ? options.getConfirmationSummary()
         : '';
+      status.classList.remove('error');
       status.innerHTML =
         '<div class="qr-auth-result">' +
           '<div class="qr-auth-result-icon" aria-hidden="true">✓</div>' +
@@ -193,7 +211,7 @@
             }
           }).catch(function () {
             stopCamera();
-            status.textContent = 'Nie udało się odczytać kodu QR z kamery.';
+            setStatus('Nie udało się odczytać kodu QR z kamery.', 'error');
             if (typeof options.onScanError === 'function') options.onScanError();
           });
           return;
@@ -217,20 +235,21 @@
     function startCamera() {
       qrHash = '';
       if (mode !== 'qr' || stream || cameraStarting) return;
+      invalidQrLogged = false;
       scanner.hidden = false;
       if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        status.textContent = 'Skanowanie wymaga bezpiecznego połączenia HTTPS i dostępu do kamery.';
+        setStatus('Skanowanie wymaga bezpiecznego połączenia HTTPS i dostępu do kamery.', 'error');
         if (typeof options.onScanError === 'function') options.onScanError();
         return;
       }
       if (!scannerDetector && !window.jsQR) {
-        status.textContent = 'Nie udało się uruchomić skanera QR. Odśwież stronę i spróbuj ponownie.';
+        setStatus('Nie udało się uruchomić skanera QR. Odśwież stronę i spróbuj ponownie.', 'error');
         if (typeof options.onScanError === 'function') options.onScanError();
         return;
       }
       cameraStarting = true;
       if (typeof options.onScanStateChange === 'function') options.onScanStateChange(true);
-      status.textContent = 'Oczekiwanie na dostęp do kamery…';
+      setStatus('Oczekiwanie na dostęp do kamery…');
       navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}}, audio: false})
         .then(function (cameraStream) {
           if (mode !== 'qr') {
@@ -244,14 +263,14 @@
         })
         .then(function () {
           if (stream) {
-            status.textContent = 'Przytrzymaj kod QR z paszportu przed kamerą.';
+            setStatus('Przytrzymaj kod QR z paszportu przed kamerą.');
             animationFrame = requestAnimationFrame(scanFrame);
           }
         })
         .catch(function () {
           stopCamera();
           if (mode === 'qr') {
-            status.textContent = 'Brak dostępu do kamery. Zezwól na użycie kamery i spróbuj ponownie.';
+            setStatus('Brak dostępu do kamery. Zezwól na użycie kamery i spróbuj ponownie.', 'error');
             if (typeof options.onScanError === 'function') options.onScanError();
           }
         })
@@ -292,7 +311,7 @@
         pinButton.disabled = disabled;
       },
       clearStatus: function () {
-        status.textContent = '';
+        setStatus('');
       },
       isQrMode: function () {
         return mode === 'qr';
